@@ -27,4 +27,19 @@ Main goal is to build everything from scratch using Numpy only. building deep le
     on node whose backward is not yet called. 
 - mkae this a function new backward for each value, in this was we can make grad of any node and before it.
 - still could have issue when single value contrbutes in more than one places becuase, gradient could be overwritten. so accumlate them not rewrite.
- :
+
+
+**Day-3**
+- Instead of divide we can do it as a*(b**-1), so we can impliment x**k where x being constant.
+- when we will define some operation which is based on other, here say i do subtraction based on a+(-b), so i dont need to dont need
+  to define backward etc. for subtraction, it will inharit it from addition and negation (-1*b) which will inherit from multiplication.
+- you need to do .double in order to keep it to double precision(float64) in pytorch, leaf nodes by default required grads in pytorch,
+    enforce it using .required\_grad.
+- pytorch tensor has .data and .grad attribute. you need to use .item() on it to see values, others it gives a different long answer giving whole tensor and its info.
+- pytorch also has similar .backward() function, as we call it on final output
+- a neuron class- takes dimension of input as input. and some weight intiated randomly for all input.and constant bias.
+- we can define \_\_call\_\_ function on it, through which we can then give actual input to it. n=Neuron(2); n([1,2]).
+- after layer of neuron, define a new class for layer. input as number of input neurons and no. of output neurons. then use call function again to pass inputs to it.  
+- then make a MLP class. similar way. takes  number of inputs and list of number of neurons in each layer. 
+- primary work of whole back prop and gradient is defined in the Value class only. the later classes are because of that, relatively very simple. 
+
