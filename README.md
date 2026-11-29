@@ -43,3 +43,7 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 - then make a MLP class. similar way. takes  number of inputs and list of number of neurons in each layer. 
 - primary work of whole back prop and gradient is defined in the Value class only. the later classes are because of that, relatively very simple. 
 
+
+**Day-4**
+- gradient descenet on the paramters based on the loss function. 
+- 
