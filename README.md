@@ -46,4 +46,11 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 
 **Day-4**
 - gradient descenet on the paramters based on the loss function. 
-- 
+
+**Day-5**
+- Basically we modify each paramter with some fraction (learning rate) of it's gradient. Gradient descent algorithm.
+- flush the gradients to zero in each training loop since our loss gets updated and gradeint is wrt to the loss,
+    (not paramters themeselves but their gradietns) otherwise they would keep getting added. 
+
+
+

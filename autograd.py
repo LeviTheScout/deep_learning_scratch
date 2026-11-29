@@ -59,7 +59,9 @@ class value:
             self._grad= ()*a._grad
         a._back=back
         return a
-
+    
+    def relu(self):
+        return
 
     def backward():
         topo_=[]
@@ -67,51 +69,12 @@ class value:
         def topo_graph(v):
             if v not in visited:
                 visited.add(v)
-                for child in v._prev:
-                    topo_graph(child)
-        order=topo_graph(self)
+                for prev in v._prev:
+                    topo_graph(prev)
+                topo_.append(v)
+        topo_graph(self) #calling this gives topo list.
 
-        return order
-
-
-class neuron:
-
-    def __init__(self,nin):
-        self.w=[self.value(np.random.uniform(-1,1),_prev=()) for _ in range(nin)]
-        self.b=np.random.uniform(-1,1)
-
-    def __call__(x):
-        out=self.b
-        for (xi,wi) for list(zip(x,self.w)):
-            out+=xi*wi
-        return out.tanh()
-
-class layer:
-
-    def __init__(self,nin,nout):
-        self.neurons=[neuron(nin) for _ in range(nout)]
-
-    def __call__(x):
-        out=[]
-        for i in range(len(self.nin)):
-            out.append(self.neurons[i](x))
-        
-        return out
-    
-
-
-class mlp:
-
-    def __init__(self,nin,lnins):
-        self.layers=[layer(nin,lnins[0])]
-
-        for i in range(1,len(lnins)):
-            self.layers.append(layer(lnins[i-1],lnins[i]))
-
-    def __call__(x):
-        out=[]
-        for i in range(len(self.lnins)):
-            x=layer(x)
-        return x
-
-
+        self.grad=1.0 #Loss grad needs to be 1, otherwise everything will be zero
+        for v in reversed(topo_):
+            v._back()
+            
