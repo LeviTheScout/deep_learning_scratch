@@ -52,5 +52,7 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 - flush the gradients to zero in each training loop since our loss gets updated and gradeint is wrt to the loss,
     (not paramters themeselves but their gradietns) otherwise they would keep getting added. 
 
-
+**Day-6**
+- 2ˆ{nd} video. Building makemore, a character level project, to produces name. MLP, RNN, transfromers. 
+- started with bigram of the list of names. we count each occurance of two characters. 
 

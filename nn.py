@@ -1,54 +1,50 @@
+import numpy as np
+from autograd import value
 
 class Module:
-    
 
-class neuron(Module):
+    def zero_grad(self):
+        for p in self.parameters():
+            p._grad=np.zeros_like(p.val)
 
-    def __init__(self,nin):
-        self.w=[self.value(np.random.uniform(-1,1),_prev=()) for _ in range(nin)]
-        self.b=np.random.uniform(-1,1)
-
-    def __call__(x):
-        out=self.b
-        for (xi,wi) in zip(x,self.w):
-            out+=xi*wi
-        return out.tanh()
-
-    def parameters():
-        return self.w+[self.b]
-
-
-class layer:
-
-    def __init__(self,nin,nout):
-        self.neurons=[neuron(nin) for _ in range(nout)]
-
-    def __call__(x):
-        out=[]
-        for i in range(len(self.nin)):
-            out.append(self.neurons[i](x))
-        
-        return out
-    
-    def parameters():
-        return
+    def parameters(self):
+        return []
     
 
 
-class mlp:
+class Layer(Module):
+
+    def __init__(self,nin,nout,non_lin=True):
+        self.nin=nin
+        self.nout=nout
+        self.non_lin=non_lin
+        self.W=value(np.random.uniform(-1,1,size=(self.nin,self.nout)))
+        self.b=value(np.random.uniform(-1,1,size=(1,nout)))
+
+
+    def __call__(self,X):
+        out=X @ self.W + self.b
+        return out.tanh() if self.non_lin else out 
+    
+    def parameters(self):
+        return [self.W, self.b] 
+    
+
+
+class mlp(Module):
 
     def __init__(self,nin,lnins):
-        self.layers=[layer(nin,lnins[0])]
-
-        for i in range(1,len(lnins)):
-            self.layers.append(layer(lnins[i-1],lnins[i]))
-
-    def __call__(x):
-        out=[]
+        self.nin=nin
+        self.lnins=lnins
+        self.sizes=[nin]+lnins
+        self.layers=[Layer(self.sizes[i],self.sizes[i+1],non_lin=(i != len(self.sizes)-2)) for i in range(len(self.sizes)-1)]
+    
+    def __call__(self,x):
         for i in range(len(self.lnins)):
-            x=layer(x)
+            x=self.layers[i](x)
         return x
 
-    def parameters():
-        return
+    def parameters(self):
+        return [p for n in self.layers for p in n.parameters() ] 
+
        
