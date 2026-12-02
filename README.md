@@ -56,3 +56,11 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 - 2ˆ{nd} video. Building makemore, a character level project, to produces name. MLP, RNN, transfromers. 
 - started with bigram of the list of names. we count each occurance of two characters. 
 
+
+**Day-7**
+- Broadcasting is necessary and need to be understood. it is operations that mkaes torch or np (i think) divide tensors of diffferent dimesions.
+-  we put shape array from right to left, empty ones should be in the left then alligning dims should be either equal or one of them should be 1 , 
+    and resulting one will be whichever one is bigger. 0 dim is the edge case.
+- If I keepdims=True in some collapse opertion (sum, mean, max etc.) and then if i do Broadcasting, it will be across same axis as that of earlier 
+    collapse dimension. 
+- this is tricky since it leads to bug and no error message. unless carfult, it would live on in the pipeline.
