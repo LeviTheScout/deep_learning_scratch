@@ -13,7 +13,7 @@ class value:
     
     def __repr__(self):
         return f"{self.val}"
-    
+     
     @property 
     def shape(self):return self.val.shape
 
@@ -94,7 +94,22 @@ class value:
     def __rtruediv__(self,other):
         other= other if isinstance(other,value) else value(other)
         return other*(self**(-1.0))
-
+    
+    def log(self,base=np.e):
+        denom=np.log(base)
+        a=value(np.log(self.val)/denom,_prev=(self,))
+        def back():
+            self._grad+=(1/(self.val*denom))*a._grad
+        a._back=back
+        return a
+    
+    def exp(self):
+        a=value(np.exp(self.val),_prev=(self,))
+        def back():
+            self._grad+=a.val*a._grad
+        a._back=back
+        return a
+    
     def tanh(self):
         a=value(np.tanh(self.val),_prev=(self,))
         def back():
