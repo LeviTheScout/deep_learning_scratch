@@ -64,3 +64,12 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 - If I keepdims=True in some collapse opertion (sum, mean, max etc.) and then if i do Broadcasting, it will be across same axis as that of earlier 
     collapse dimension. 
 - this is tricky since it leads to bug and no error message. unless carfult, it would live on in the pipeline.
+
+**Day-8**
+- Negative log liklihood as loss function. 
+- liklihood is multiplication of all probabilities which would be small so we take log- hence log likelihood. 
+    then since we want it as loss, we take negative of it and averge over it, also log of [0,1] would be way negative always. 
+    this is also cross entropy loss. 
+- One hot encoding - we take intergers of classes which doesnt actully has connection with its interger value and make 0,1 vector where 
+    1 is only where the integer value was ..[0,0,0...0,1,0,....,0]
+- 
