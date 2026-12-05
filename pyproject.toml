@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-learning-scratch"
+version = "0.1.0"
+description = "Custom NumPy autograd and neural network library"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+]
+
+[tool.setuptools]
+py-modules = ["autograd", "loss", "nn", "optim","tools"]
