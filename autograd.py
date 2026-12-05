@@ -150,6 +150,6 @@ class value:
         a._back=back
         return a
 
-    def mean(self,axis=None,keepdims=None):
+    def mean(self,axis=None,keepdims=False):
         a=self.sum(axis=axis,keepdims=keepdims)
         return a/(self.val.size/a.val.size)

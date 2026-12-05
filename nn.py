@@ -18,8 +18,8 @@ class Layer(Module):
         self.nin=nin
         self.nout=nout
         self.non_lin=non_lin
-        self.W=value(np.random.uniform(-1,1,size=(self.nin,self.nout)))
-        self.b=value(np.random.uniform(-1,1,size=(1,nout)))
+        self.W=value(np.random.normal(0,1,size=(self.nin,self.nout)))
+        self.b=value(np.random.normal(0,1,size=(1,nout)))
 
 
     def __call__(self,X):
