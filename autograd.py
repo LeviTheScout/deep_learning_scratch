@@ -117,6 +117,12 @@ class value:
         a._back=back
         return a
     
+    def softmax(self,axis=-1):
+        m = np.max(self.val, axis=axis, keepdims=True)
+        exp_z = (self - m).exp()
+        return exp_z / exp_z.sum(axis=axis, keepdims=True)
+
+
     def relu(self):
         a=value(np.maximum(0.0,self.val),_prev=(self,))
         def back():
