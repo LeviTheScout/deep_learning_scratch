@@ -29,7 +29,28 @@ class Layer(Module):
     def parameters(self):
         return [self.W, self.b] 
     
+class BatchNorm1d(Module):
 
+    def __init__(self,nin,eps=1e-5,momentum=0.1):
+        self.nin=nin
+        self.eps=eps
+        self.momentum=momentum
+        
+        self.gamma=value(np.ones((1,nin)))
+        self.beta=value(np.zeros((1,nin)))
+        self.mean_onlineo=value(np.zeros((1,nin)))
+        self.std_oneline=value(np.ones((1,nin)))
+
+    def __call__(self,X):
+        assert isinstance(X,value)
+        batch_mean=np.mean(X.val,axis=0,keepdims=True)
+        batch_std=np.std(X.val,axis=0,keepdims=True)
+        
+        out=self.gamma*((X-batch_mean)/np.sqrt(batch_std+self.eps))+self.beta
+        return out
+    
+    def parameters(self):
+        return [self.gamma, self.beta]
 
 class mlp(Module):
 
