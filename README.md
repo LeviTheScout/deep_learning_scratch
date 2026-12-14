@@ -73,3 +73,33 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 - One hot encoding - we take intergers of classes which doesnt actully has connection with its interger value and make 0,1 vector where 
     1 is only where the integer value was ..[0,0,0...0,1,0,....,0]
 - 
+
+**Day-whatevr**
+- We want weights to be smaller as possible when intialised. otherwise it leads to large loss when in intial output, which is not ideal.
+- We would not like a output of a activation to be in its flat/plautue regions at the tail, it would make its gradenit zero and lead to 
+    no effect or change. Since there is now way for it to effect the outpu no matter change in input.
+    The cause of this is that unscaled W, which leads to large range of linear output, hence when it is squashed, so much mass resides at
+    the tails.
+- this is mainly problem for activations which has flat tail/s like sigmoid, tanh, relu.Others don't suffer as much on the positive side since they grow linearly, though they can 
+    still saturate on the negative tail (or explode on the positive side) when $W$ is unscaled.
+- When this happens, neuron never learns, its a dead neuron. 
+- in Relu, sometimes they become dead during optimisation. That happens due to high learning-rate and it goes out of data manifold becaue of that
+    hence forth no matter what data input we give, it never activates. 
+- This happens because relu is zero for all [-inf, 0] so if we push our weights to be highly negative enough due to high learning rate, it would always show up negative and hence 
+    lead to zero always. its gradient will also be zero locally so recovery is also hard. it could only happen if we have extreme outlier data point/s which could make it positve.
+    this doenst happen with other activations because, not all of them have output and the graident both being zero at those times. so they are easy to recover.
+- esentially throgh each layer, we want to preserve the variance of the data. beacause of unsacled W, after linear and activation, it explodes.
+- kaiming init - intialise weights with std. being factor of 1/root(number of input aka features). this cancels out the acces varaince that is introduced by the weights.
+    the factor is multiplied by 'gain' based on the activation, so that becomes our std. deviation.
+- Batch Normalisation- normalise hidden states (x@w+b) , which is what we want them to be. 
+- BatchNorm is a stronger way to prevent exploding or vanishing activations throughout training. Since multiplying by $W$ changes the variance (while adding $b$ only shifts the 
+    mean and doesn't affect variance), BatchNorm explicitly normalizes the layer's output across the batch to mean $0$ and variance $1$, and then uses two learnable parameters 
+    $\gamma$ and $\beta$ to let the network choose the optimal scale and shift for each neuron.
+- as name says, it is done across batch/samples for each feature. Layer normalisation is done across dimensions.
+- post training, for inference we will still need those normailising mean and std. It is calualtated online while training. 
+-With BatchNorm or LayerNorm, you no longer have to agonize over exact activation-specific gain factors (5/3 vs sqrt(2)), but you should still use standard random zero-mean 
+    initialization (np.random.randn(nin, nout) / np.sqrt(nin) or 0.02) so gradients stay proportional to weight magnitudes, symmetry is broken, and $\sigma^2 \gg \epsilon$. 
+- when you do batch normaisation, you dont need bias additionally, since it subtracted out anyway. the beta paramter takes care of it. 
+- so basic structre is multiplication with w layer  --- > batch normalisation ---> non-lineararity , repeat. 
+- this beta and gamma are per input dimension parameters per layer. i.e. each input of layer has one, across all layers wherever introduced. 
+
