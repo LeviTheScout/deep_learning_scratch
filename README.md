@@ -72,4 +72,26 @@ Main goal is to build everything from scratch using Numpy only. building deep le
     this is also cross entropy loss. 
 - One hot encoding - we take intergers of classes which doesnt actully has connection with its interger value and make 0,1 vector where 
     1 is only where the integer value was ..[0,0,0...0,1,0,....,0]
-- 
+
+
+**Day-9,10,11,12**
+-  In frequcy table of bigram, we saw that some never occur so it has zero count, which we dont like so we rather have 
+    bump start and add K to every count, so most of the empty ones are K and otehrs re K+their count. This makes sures we see the unlikely outcomes too? in soft max of W,
+    this leads to each assigning the weight 0 being making it unifrom ? so same idea, so when we do regularisation, we have similar effect as we try to keep the distrbution more unifrom by keeping weights as close to zero as possible, in other activation, this translates to the fact that, we try to keep weights zero so no outlier or any data effect the distrbution agressively.
+- L2 regularisation leads to weights getting closer to zero, not exactly zero because the dL/dw terms gets W\_i term, so it peanilzes the big W terms.
+- Wherase in L1, the same term doesnt have W\_i but a constant, which no matter what W\_i is, it reduces its value by a constant factor. So big W\_i's gets affected less while
+    smaller ones becomes zero. 
+- regularisation in general is for not make it get much affected by data and not overfit.
+- The softmax-- the usual value we get by x@w is logit values since they span from -inf to +inf since sampled from gaussian, or other dist. then too it has a wide range,
+    it cannot be represnting count as in biagram table, so we exponsite it to make it 0 to inf while preserving the relative order. Then we normalize it by dividing by the sum of it, and then it becomes a 
+    probability.
+    Softmax takes any range values and turn them in [0,1] prob. distrbution.
+- we are talking about last output layer over here.
+
+
+**Day-13**
+- We do mini batches of random samples, the idea is that it gives approximate gradients and is faster. 
+- It is better to get many small steps along the approximate gradeint direction then fewer along the right one,
+    which requires basically to have a lot of samples in one training step.
+- In order to find learning rate, basically first check them between a range, choose the approx best one, 
+    train with that, once you hit platue in its loss, try decaying the learning rate. 

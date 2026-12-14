@@ -3,11 +3,10 @@ from autograd import value
 
 class tools:
 
-    def one_hot(self, tensor, max_val):
-        assert isinstance(tensor, value)
-        indices = tensor.val.reshape(-1).astype(int)
-        N = indices.shape[0]
-
-        arr = np.zeros((N, max_val), dtype=np.float64)
-        arr[np.arange(N), indices] = 1.0
-        return value(arr)
+    def one_hot(self, x, max_val):
+        assert isinstance(x,value)
+        out=value(np.zeros((x.val.shape[0],max_val)),_prev=())
+        for i in range(out.val.shape[0]):
+            j=int(x.val[i])    
+            out.val[i,j]=1
+        return out
