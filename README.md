@@ -125,3 +125,14 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 - so basic structre is multiplication with w layer  --- > batch normalisation ---> non-lineararity , repeat. 
 - this beta and gamma are per input dimension parameters per layer. i.e. each input of layer has one, across all layers wherever introduced. 
 
+**Day-16**
+-  If we stack only the linear layers then yes expressivity is only equivalent to one linear layer. 
+    But the chain rule and optimsation will not collapse like that. Each weight will have effective move based on the other weigths, it 
+    esentially learns low-rank and high pattern things. This is beacuse of chain rule and optimisation of instead of one layer W_eff we have W1xW2...
+
+**Day-17**
+- BatchNorm stablises the deep networks. 
+- video - " Building makemore Part 3: Activations & Gradients, BatchNorm " has graphs which works as diagnostics of network, refer them again if needed.
+*Backpropogation*
+- [Andraw's blog](https://karpathy.medium.com/yes-you-should-understand-backprop-e2f06eab496b)
+

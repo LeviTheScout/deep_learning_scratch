@@ -48,7 +48,15 @@ class value:
             other._grad+=self.unbroadcast(self.val*a._grad,other.shape)
         a._back=back
         return a
-
+    
+    @property
+    def T(self):
+        a=value(np.swapaxes(self.val,-1,-2),_prev=(self,))
+        def back():
+            self._grad+=np.swapaxes(a._grad,-1,-2)
+        a._back=back
+        return a
+    
     def __rmul__(self,other):
         other= other if isinstance(other,value) else value(other)
         return self*other
