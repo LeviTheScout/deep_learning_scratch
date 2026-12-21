@@ -136,3 +136,30 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 *Backpropogation*
 - [Andraw's blog](https://karpathy.medium.com/yes-you-should-understand-backprop-e2f06eab496b)
 
+**Day-18**
+- in cross-entropy, we basically select all the probablity of the next sequence (I am talking about last layer), so NN output array of all 27 characs, we select
+    only 1 for each sample (being the correct next word), we do that for our whole batch , averge it over those samples. 
+- So essentially the graident depents only on those 1 weight per character of that final prob verctor of each sample. which is also 1/n , n being the batch size. 
+ since loss is -(a+b+c)/3 -- grad wrt each a,b,c -- > -1/3
+- we take log in our cross entropy before this, so when gradietn comes from this averge steps to log, it becomes 1/prob * (incoming grad),
+    here, incoming grad will be 1 only for the next charc, if prob closer to 1, it wont change much, but if prob <<1, then gradient will taht charavters probablity's 
+    gradient higher.
+- we need to explicitly handle un-broadcasting of the broadcasted operands in binary operations. we do that by summing across the replicated dimension.
+    which is sum across all samples- same as we know, if we one entity is being used two different places, its gradient will be added from those both paths.
+    since we are using multiple samples in one - go, this 1 entity which works on all of them individuall same, its gradient gets added.
+- when operation is addtion, it simply acts as router- which is it lets derivate pass through all involed operads equally, the same it got. since its dervative is 1.
+- We need to broadcast in backprop when we do aggerate such as sum() or mean(). as we showed sum would have just derivate 1 so whatrerver we got from flow of backprop,
+    brodcast it to match the dimnesion directly.
+- de-broadcasting in binary operations, and broadcasting in aggreagate -- in backprop, reverse of what we have in forward. 
+- for softmax we subtract the maximums in the numerator for stabilitty (check). since prob. dont change by subtracting one value from all, so its fine.
+    due to exp() if we dont do it, it could lead to large numbers because of exp and hence overflow.
+- since it is somoething that doesnt change anything numberically, we observe that their gradients are very very small. 
+    which is soemthing we expect becuase it is not supposed to effect any terms moving forward, and hence not effecting the final loss--zero (very very small grad numerically).
+- for maximum operation from a row/column, we need index of that particular max/min value, since gradient will only come from that, so basically local grad would be all
+    zeros except that index being 1, and multiplied by global derivative. Similar to probability thing that we did in the first step of loss.
+    Also boradcasting here again, since similar to mean,sum, this maximum/min is also a aggreagate function.
+-   Binary op: forward broadcasts implicitly → backward must un-broadcast (sum). NumPy won't do that for you, so you wrote it.
+    Aggregate: forward reduces explicitly → backward must broadcast. NumPy already does that, so you only had to restore the deleted axis.
+
+
+

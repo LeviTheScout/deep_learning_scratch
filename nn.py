@@ -35,18 +35,25 @@ class BatchNorm1d(Module):
         self.nin=nin
         self.eps=eps
         self.momentum=momentum
-        
+        self.training=True 
         self.gamma=value(np.ones((1,nin)))
         self.beta=value(np.zeros((1,nin)))
-        self.mean_onlineo=value(np.zeros((1,nin)))
-        self.std_oneline=value(np.ones((1,nin)))
+        self.mean_online=np.zeros((1,nin))
+        self.var_online=np.ones((1,nin))
 
     def __call__(self,X):
         assert isinstance(X,value)
-        batch_mean=np.mean(X.val,axis=0,keepdims=True)
-        batch_std=np.std(X.val,axis=0,keepdims=True)
+        if self.training:
+            batch_mean=X.mean(axis=0,keepdims=True)
+            batch_var=((X-batch_mean)**2).mean(axis=0,keepdims=True)
         
-        out=self.gamma*((X-batch_mean)/np.sqrt(batch_std+self.eps))+self.beta
+            self.mean_online=(1-self.momentum)*self.mean_online + self.momentum * batch_mean.val
+            self.var_online=(1-self.momentum)*self.var_online + self.momentum * batch_var.val
+            
+        else:
+            batch_mean=self.mean_online
+            batch_var=self.var_online
+        out=self.gamma*((X-batch_mean)/(batch_var+self.eps)**0.5)+self.beta
         return out
     
     def parameters(self):
