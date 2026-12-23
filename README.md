@@ -161,5 +161,9 @@ Main goal is to build everything from scratch using Numpy only. building deep le
 -   Binary op: forward broadcasts implicitly → backward must un-broadcast (sum). NumPy won't do that for you, so you wrote it.
     Aggregate: forward reduces explicitly → backward must broadcast. NumPy already does that, so you only had to restore the deleted axis.
 
-
-
+**Day-19**
+- need to be carful with matrix derivaties. The dimension matching usually helps, since that would tell which transpose and order of multiplications.
+    One thing to keep in mind is that dimension of deriavtive of matrix should same as that of matrix, so take transpose and order of multiplication of global and local matrix that way. 
+- Bessel's correction - in varaince/std computation we divide by n-1 instead of n. 
+    Why? - by n it leads to biased estimate of var while n-1 leads to unbiased varaince. [Check] sample variance with dividing n leads to underestimate the variance of population hence biased, n-1 being unbiased.
+    
