@@ -166,4 +166,11 @@ Main goal is to build everything from scratch using Numpy only. building deep le
     One thing to keep in mind is that dimension of deriavtive of matrix should same as that of matrix, so take transpose and order of multiplication of global and local matrix that way. 
 - Bessel's correction - in varaince/std computation we divide by n-1 instead of n. 
     Why? - by n it leads to biased estimate of var while n-1 leads to unbiased varaince. [Check] sample variance with dividing n leads to underestimate the variance of population hence biased, n-1 being unbiased.
-    
+
+**Day-20**
+- Some of the dervative expressions such as cross-entropy has simpler derivative combined, then breaking it in binary operations is expensive. 
+    - it is P_i (where i!=y, so grad of all other probs in softmax output) for label being y, and for right label prob p_y it is p_y-1, so consider it logit derivative this way. 
+
+**day-21**
+- Batchnorm's training and infeence modes needs to be changed, this could leads to bugs.
+- Use of torch.tensor(tonsor_name).view(new_shape) is very useful, try to use it when required. 
